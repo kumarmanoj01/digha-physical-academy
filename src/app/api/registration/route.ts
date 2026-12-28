@@ -4,7 +4,7 @@ import { isIP } from "node:net";
 import { z } from "zod";
 
 import { registrationSchema } from "@/lib/validation/registration.schema";
-import { sendRegistrationNotification, sendRegistrationConfirmation,} from "@/lib/email/resend";
+import { sendRegistrationNotification } from "@/lib/email/resend";
 import { upstashRateLimitProvider } from "@/lib/security/upstash-rate-limit";
 import { validateRequestSecurity } from "@/lib/security/request-security";
 import { validateJsonRequest } from "@/lib/security/request-validation";
@@ -204,14 +204,7 @@ export async function POST(request: Request): Promise<Response> {
 
    await sendRegistrationNotification(registration);
 
-try {
-  await sendRegistrationConfirmation(registration);
-} catch (error) {
-  console.error(
-    "Student confirmation email failed:",
-    error instanceof Error ? error.message : "Unknown error",
-  );
-}
+
 
     return jsonResponse({
       success: true,
