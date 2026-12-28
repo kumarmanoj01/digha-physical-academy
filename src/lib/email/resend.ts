@@ -117,3 +117,45 @@ ${contact.message}
     messageId: data?.id,
   };
 }
+export async function sendRegistrationConfirmation(
+  registration: RegistrationInput,
+) {
+  const { resend } = getEmailConfiguration();
+
+  const { data, error } = await resend.emails.send({
+    from: "Digha Physical Academy <onboarding@resend.dev>",
+    to: registration.email,
+    subject: "Registration Received - Digha Physical Academy",
+    html: `
+      <h2>Dear ${escapeHtml(registration.fullName)},</h2>
+      <p>Thank you for registering with Digha Physical Academy.</p>
+      <p>We have successfully received your registration.</p>
+      <p><strong>Course:</strong> ${escapeHtml(registration.course)}</p>
+      <p>Our academy team will contact you soon.</p>
+      <p>Regards,<br>Digha Physical Academy</p>
+    `,
+    text: `
+Dear ${registration.fullName},
+
+Thank you for registering with Digha Physical Academy.
+
+We have successfully received your registration.
+
+Course: ${registration.course}
+
+Our academy team will contact you soon.
+
+Regards,
+Digha Physical Academy
+    `,
+  });
+
+  if (error) {
+    throw new Error("Student confirmation email could not be sent.");
+  }
+
+  return {
+    success: true,
+    messageId: data?.id,
+  };
+}
