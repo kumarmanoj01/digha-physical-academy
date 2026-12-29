@@ -52,3 +52,4 @@ coverage/
 /tatus
 /ai-service/set[str]
 /ai-service/set[[]str]
+.vercel
