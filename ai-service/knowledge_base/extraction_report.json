@@ -1,0 +1,20 @@
+[
+  {
+    "source": "dpa_catalog.pdf",
+    "total_pages": 5,
+    "extracted_pages": 5,
+    "empty_pages": []
+  },
+  {
+    "source": "dpa_program.pdf",
+    "total_pages": 2,
+    "extracted_pages": 2,
+    "empty_pages": []
+  },
+  {
+    "source": "dpa_exam.pdf",
+    "total_pages": 2,
+    "extracted_pages": 2,
+    "empty_pages": []
+  }
+]

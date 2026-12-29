@@ -1,8 +1,9 @@
-
+﻿
 "use client";
 
 import Header from "../components/layout/Header";
 import Footer from "../components/layout/Footer";
+import AdminAccess from "../components/admin/AdminAccess";
 
 import Image from "next/image";
 import { useEffect, useState } from "react";
@@ -144,14 +145,14 @@ export default function Home() {
       <section className="scroll-mt-28 bg-white px-4 py-14 sm:px-6 sm:py-20 lg:px-8">
         <div className="mx-auto grid max-w-7xl items-center gap-12 lg:grid-cols-2">
           <div>
-            <p className="inline-flex items-center gap-2 rounded-full border border-gray-200 bg-white px-4 py-2 text-xs font-bold uppercase tracking-wider text-[#526b3d]">
+            <p className="inline-flex items-center gap-2 rounded-full border border-gray-200 bg-white px-4 py-2 text-xs font-bold uppercase tracking-wider text-[#8a6800]">
               <span className="h-2 w-2 rounded-full bg-[#ffc300]" />
               Digha Physical Academy · Patna
             </p>
 
             <h1 className="mt-6 max-w-2xl text-4xl font-black leading-tight tracking-tight text-[#263d2d] sm:text-5xl lg:text-6xl">
               Strong Body.
-              <span className="block text-[#526b3d]">
+              <span className="block text-[#8a6800]">
                 Strong Discipline.
               </span>
               <span className="block">Better Preparation.</span>
@@ -180,13 +181,13 @@ export default function Home() {
               </a>
             </div>
 
-            <p className="mt-7 text-sm font-bold tracking-wider text-[#526b3d]">
+            <p className="mt-7 text-sm font-bold tracking-wider text-[#8a6800]">
               ONE PURPOSE · ONE MISSION · ONE DREAM
             </p>
           </div>
 
           <div className="rounded-2xl border border-gray-200 bg-white p-6 sm:p-8">
-            <p className="text-sm font-bold uppercase tracking-widest text-[#526b3d]">
+            <p className="text-sm font-bold uppercase tracking-widest text-[#8a6800]">
               Our Purpose
             </p>
 
@@ -226,7 +227,7 @@ export default function Home() {
       >
         <div className="mx-auto max-w-7xl">
           <div className="max-w-3xl">
-            <p className="text-sm font-bold uppercase tracking-widest text-[#526b3d]">
+            <p className="text-sm font-bold uppercase tracking-widest text-[#8a6800]">
               About Our Academy
             </p>
 
@@ -296,7 +297,7 @@ export default function Home() {
       >
         <div className="mx-auto grid max-w-7xl gap-12 lg:grid-cols-2">
           <div>
-            <p className="text-sm font-bold uppercase tracking-widest text-[#526b3d]">
+            <p className="text-sm font-bold uppercase tracking-widest text-[#8a6800]">
               Our Training Approach
             </p>
 
@@ -348,7 +349,7 @@ export default function Home() {
       >
         <div className="mx-auto max-w-7xl">
           <div className="max-w-3xl">
-            <p className="text-sm font-bold uppercase tracking-widest text-[#526b3d]">
+            <p className="text-sm font-bold uppercase tracking-widest text-[#8a6800]">
               Resources & Information
             </p>
 
@@ -418,7 +419,7 @@ export default function Home() {
       >
         <div className="mx-auto grid max-w-7xl gap-10 lg:grid-cols-2">
           <div>
-            <p className="text-sm font-bold uppercase tracking-widest text-[#526b3d]">
+            <p className="text-sm font-bold uppercase tracking-widest text-[#8a6800]">
               Get in Touch
             </p>
 
@@ -461,7 +462,7 @@ export default function Home() {
                 <p className="mt-2 font-semibold leading-7 text-[#263d2d]">
                   C/O Vivek Kumar,
                   <br />
-                  Makhdu(m)pur Gate, Gate No. 88,
+                  Makhdumpur Gate, Gate No. 88,
                   <br />
                   Digha, Patna, Bihar – 800011, India
                 </p>
@@ -473,7 +474,7 @@ export default function Home() {
                 </p>
                 <a
                   href="tel:7061370400"
-                  className="mt-2 inline-block font-bold text-[#263d2d] hover:text-[#526b3d]"
+                  className="mt-2 inline-block font-bold text-[#263d2d] hover:text-[#8a6800]"
                 >
                   +91 7061370400
                 </a>
@@ -500,6 +501,9 @@ export default function Home() {
           </div>
         </div>
       </section>
+
+      {/* Admin Access */}
+      <AdminAccess />
 
       <Footer />
     </main>

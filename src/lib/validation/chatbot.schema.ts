@@ -8,7 +8,7 @@ export const chatbotSchema = z
       .trim()
       .min(1, "Please enter a message.")
       .max(2000, "Message cannot exceed 2000 characters."),
-    language: z.enum(["hi", "en"]).default("hi"),
+    language: z.enum(["hi", "en"]).default("en"),
   })
   .strict();
 

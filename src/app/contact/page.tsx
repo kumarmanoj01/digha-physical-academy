@@ -1,8 +1,23 @@
-'use client';
+﻿'use client';
 
 import { useState, type FormEvent } from 'react';
 import Header from '@/components/layout/Header';
 import Footer from '@/components/layout/Footer';
+
+const academyLinks = [
+  {
+    label: 'YouTube',
+    href: 'https://www.youtube.com/channel/UC6MwzArdlTcJcHkomqFTbxw',
+  },
+  {
+    label: 'Facebook',
+    href: 'https://www.facebook.com/ajit.kumar.310450/videos/digha-physical-academy-patna-biharpolice-physicaltraining/2192293075011192/',
+  },
+  {
+    label: 'Justdial',
+    href: 'https://www.justdial.com/Patna/Digha-Physical-Academy-Dighaghat/0612PX612-X612-250705133352-Y9Y9_BZDET',
+  },
+];
 
 export default function ContactPage() {
   const [loading, setLoading] = useState(false);
@@ -75,7 +90,7 @@ export default function ContactPage() {
 
           {/* Page Heading */}
           <div className="mb-10 text-center">
-            <p className="mb-3 text-sm font-bold uppercase tracking-[0.2em] text-[#526b3d]">
+            <p className="mb-3 text-sm font-bold uppercase tracking-[0.2em] text-[#8a6800]">
               Digha Physical Academy
             </p>
 
@@ -89,6 +104,7 @@ export default function ContactPage() {
             </p>
           </div>
 
+          {/* Contact Information + Form */}
           <div className="grid overflow-hidden rounded-2xl border border-[#e3e8df] bg-white shadow-sm md:grid-cols-[0.85fr_1.15fr]">
 
             {/* Contact Information */}
@@ -127,8 +143,9 @@ export default function ContactPage() {
                   </p>
 
                   <p className="mt-2 text-sm leading-6 text-gray-200">
-                    Makhdu(m)pur Gate, Gate No. 88,
-                    Digha, Patna, Bihar 800011, India
+                    Bajitpur, Digha Ghat,
+                    <br />
+                    Patna, Bihar 800011, India
                   </p>
                 </div>
 
@@ -146,20 +163,41 @@ export default function ContactPage() {
                   </a>
                 </div>
 
-                {/* Directions */}
+                {/* Google Maps */}
                 <div>
                   <p className="text-xs font-bold uppercase tracking-wider text-[#ffc300]">
                     Location
                   </p>
 
                   <a
-                    href="https://www.google.com/maps/search/?api=1&query=Makhdu%28m%29pur+Gate+Gate+No+88+Digha+Patna+Bihar+800011"
+                    href="https://share.google/ldf5VjFfxIXRsw2VW"
                     target="_blank"
                     rel="noopener noreferrer"
                     className="mt-2 inline-block text-sm font-semibold text-[#ffc300] underline underline-offset-4 hover:text-white"
                   >
-                    Get Directions
+                    Open Google Maps ↗
                   </a>
+                </div>
+
+                {/* Social and Business Profiles */}
+                <div>
+                  <p className="text-xs font-bold uppercase tracking-wider text-[#ffc300]">
+                    Connect With DPA
+                  </p>
+
+                  <div className="mt-3 flex flex-col gap-3 text-sm">
+                    {academyLinks.map((item) => (
+                      <a
+                        key={item.label}
+                        href={item.href}
+                        target="_blank"
+                        rel="noopener noreferrer"
+                        className="font-semibold text-white transition hover:text-[#ffc300]"
+                      >
+                        {item.label} ↗
+                      </a>
+                    ))}
+                  </div>
                 </div>
 
               </div>
@@ -198,7 +236,7 @@ export default function ContactPage() {
                     maxLength={80}
                     autoComplete="name"
                     placeholder="Enter your full name"
-                    className="w-full rounded-lg border border-gray-300 px-4 py-3 text-sm outline-none transition focus:border-[#526b3d] focus:ring-2 focus:ring-[#526b3d]/20"
+                    className="w-full rounded-lg border border-gray-300 px-4 py-3 text-sm outline-none transition focus:border-[#8a6800] focus:ring-2 focus:ring-[#8a6800]/20"
                   />
                 </div>
 
@@ -219,7 +257,7 @@ export default function ContactPage() {
                     maxLength={254}
                     autoComplete="email"
                     placeholder="you@example.com"
-                    className="w-full rounded-lg border border-gray-300 px-4 py-3 text-sm outline-none transition focus:border-[#526b3d] focus:ring-2 focus:ring-[#526b3d]/20"
+                    className="w-full rounded-lg border border-gray-300 px-4 py-3 text-sm outline-none transition focus:border-[#8a6800] focus:ring-2 focus:ring-[#8a6800]/20"
                   />
                 </div>
 
@@ -239,7 +277,7 @@ export default function ContactPage() {
                     maxLength={16}
                     autoComplete="tel"
                     placeholder="Enter your mobile number"
-                    className="w-full rounded-lg border border-gray-300 px-4 py-3 text-sm outline-none transition focus:border-[#526b3d] focus:ring-2 focus:ring-[#526b3d]/20"
+                    className="w-full rounded-lg border border-gray-300 px-4 py-3 text-sm outline-none transition focus:border-[#8a6800] focus:ring-2 focus:ring-[#8a6800]/20"
                   />
                 </div>
 
@@ -260,7 +298,7 @@ export default function ContactPage() {
                     minLength={3}
                     maxLength={120}
                     placeholder="What is your enquiry about?"
-                    className="w-full rounded-lg border border-gray-300 px-4 py-3 text-sm outline-none transition focus:border-[#526b3d] focus:ring-2 focus:ring-[#526b3d]/20"
+                    className="w-full rounded-lg border border-gray-300 px-4 py-3 text-sm outline-none transition focus:border-[#8a6800] focus:ring-2 focus:ring-[#8a6800]/20"
                   />
                 </div>
 
@@ -281,7 +319,7 @@ export default function ContactPage() {
                     maxLength={2000}
                     rows={5}
                     placeholder="Write your message here..."
-                    className="w-full resize-y rounded-lg border border-gray-300 px-4 py-3 text-sm outline-none transition focus:border-[#526b3d] focus:ring-2 focus:ring-[#526b3d]/20"
+                    className="w-full resize-y rounded-lg border border-gray-300 px-4 py-3 text-sm outline-none transition focus:border-[#8a6800] focus:ring-2 focus:ring-[#8a6800]/20"
                   />
                 </div>
 
@@ -333,6 +371,30 @@ export default function ContactPage() {
               </form>
             </section>
           </div>
+
+          {/* Google Map */}
+          <section className="mt-10 overflow-hidden rounded-2xl border border-[#e3e8df] bg-white shadow-sm">
+            <div className="p-6">
+              <h2 className="text-xl font-black text-[#263d2d]">
+                Find Our Academy
+              </h2>
+
+              <p className="mt-2 text-sm text-gray-600">
+                Bajitpur, Digha Ghat, Patna, Bihar 800011
+              </p>
+            </div>
+
+            <iframe
+              title="Digha Physical Academy Location"
+              src="https://maps.google.com/maps?q=Bajitpur%2C%20Digha%20Ghat%2C%20Patna%2C%20Bihar%20800011&t=&z=15&ie=UTF8&iwloc=&output=embed"
+              width="100%"
+              height="380"
+              loading="lazy"
+              referrerPolicy="no-referrer-when-downgrade"
+              className="block border-0"
+            />
+          </section>
+
         </div>
       </main>
 

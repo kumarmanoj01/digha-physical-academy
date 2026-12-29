@@ -1,4 +1,4 @@
-import type { Metadata } from "next";
+﻿import type { Metadata } from "next";
 import Header from "../../components/layout/Header";
 import Footer from "../../components/layout/Footer";
 
@@ -56,7 +56,7 @@ export default function ProgramsPage() {
         <section className="px-4 py-16 sm:px-6 lg:px-8 lg:py-20">
           <div className="mx-auto max-w-7xl">
             <div className="max-w-2xl">
-              <p className="text-sm font-bold uppercase tracking-widest text-[#526b3d]">
+              <p className="text-sm font-bold uppercase tracking-widest text-[#8a6800]">
                 Our Training
               </p>
               <h2 className="mt-3 text-3xl font-black sm:text-4xl">

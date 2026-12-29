@@ -1,4 +1,4 @@
-import type { Metadata } from "next";
+﻿import type { Metadata } from "next";
 import Header from "../../components/layout/Header";
 import Footer from "../../components/layout/Footer";
 
@@ -57,7 +57,7 @@ export default function AboutPage() {
         <section className="px-4 py-16 sm:px-6 lg:px-8 lg:py-20">
           <div className="mx-auto grid max-w-7xl gap-12 lg:grid-cols-2 lg:items-center">
             <div>
-              <p className="text-sm font-bold uppercase tracking-widest text-[#526b3d]">
+              <p className="text-sm font-bold uppercase tracking-widest text-[#8a6800]">
                 Who We Are
               </p>
 
@@ -86,7 +86,7 @@ export default function AboutPage() {
             </div>
 
             <div className="rounded-2xl border border-gray-200 bg-[#f8f8f4] p-8 sm:p-10">
-              <p className="text-sm font-bold uppercase tracking-widest text-[#526b3d]">
+              <p className="text-sm font-bold uppercase tracking-widest text-[#8a6800]">
                 Our Approach
               </p>
 
@@ -109,7 +109,7 @@ export default function AboutPage() {
         <section className="bg-[#f8f8f4] px-4 py-16 sm:px-6 lg:px-8 lg:py-20">
           <div className="mx-auto max-w-7xl">
             <div className="max-w-2xl">
-              <p className="text-sm font-bold uppercase tracking-widest text-[#526b3d]">
+              <p className="text-sm font-bold uppercase tracking-widest text-[#8a6800]">
                 What Matters to Us
               </p>
 
@@ -143,7 +143,7 @@ export default function AboutPage() {
         <section className="px-4 py-16 sm:px-6 lg:px-8 lg:py-20">
           <div className="mx-auto max-w-7xl">
             <div className="text-center">
-              <p className="text-sm font-bold uppercase tracking-widest text-[#526b3d]">
+              <p className="text-sm font-bold uppercase tracking-widest text-[#8a6800]">
                 Our Team
               </p>
 
@@ -164,7 +164,7 @@ export default function AboutPage() {
 
                 <h3 className="mt-5 text-xl font-black">Vivek Kumar</h3>
 
-                <p className="mt-2 text-sm font-semibold text-[#526b3d]">
+                <p className="mt-2 text-sm font-semibold text-[#8a6800]">
                   Founder & Trainer
                 </p>
 
@@ -180,7 +180,7 @@ export default function AboutPage() {
 
                 <h3 className="mt-5 text-xl font-black">Amit Kumar</h3>
 
-                <p className="mt-2 text-sm font-semibold text-[#526b3d]">
+                <p className="mt-2 text-sm font-semibold text-[#8a6800]">
                   Trainer
                 </p>
 

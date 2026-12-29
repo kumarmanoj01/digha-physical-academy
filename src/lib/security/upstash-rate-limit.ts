@@ -1,3 +1,4 @@
+
 import { Redis } from "@upstash/redis";
 import { Ratelimit } from "@upstash/ratelimit";
 
@@ -37,11 +38,14 @@ export const upstashRateLimitProvider: RateLimitProvider = {
 
     const redis = createRedisClient();
 
+    const windowDuration =
+      `${input.windowMs} ms` as `${number} ms`;
+
     const limiter = new Ratelimit({
       redis,
       limiter: Ratelimit.slidingWindow(
         input.limit,
-        `${input.windowMs} ms`,
+        windowDuration,
       ),
       prefix: input.prefix,
     });

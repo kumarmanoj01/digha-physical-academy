@@ -1,11 +1,11 @@
-@import "tailwindcss";
+﻿@import "tailwindcss";
 
 :root {
   --background: #ffffff;
   --foreground: #17251c;
 
   --army-green: #263d2d;
-  --olive-green: #526b3d;
+  --olive-green: #8a6800;
   --khaki: #d9d2b5;
   --sunflower-yellow: #ffc300;
 

@@ -1,4 +1,4 @@
-
+﻿
 'use client';
 
 import { useState, type FormEvent } from 'react';
@@ -68,7 +68,7 @@ export default function AdmissionPage() {
       <main className="min-h-screen bg-[#f7f8f5] px-4 py-12 sm:py-16">
         <div className="mx-auto max-w-6xl">
           <div className="mb-10 text-center">
-            <p className="mb-3 text-sm font-bold uppercase tracking-[0.2em] text-[#526b3d]">
+            <p className="mb-3 text-sm font-bold uppercase tracking-[0.2em] text-[#8a6800]">
               Digha Physical Academy
             </p>
 
@@ -110,7 +110,7 @@ export default function AdmissionPage() {
                     Location
                   </p>
                   <p className="mt-1 text-sm leading-6">
-                    Makhdu(m)pur Gate, Gate No. 88,
+                    Makhdumpur Gate, Gate No. 88,
                     Digha, Patna, Bihar 800011, India
                   </p>
                 </div>
@@ -155,7 +155,7 @@ export default function AdmissionPage() {
                     maxLength={80}
                     autoComplete="name"
                     placeholder="Enter your full name"
-                    className="w-full rounded-lg border border-gray-300 px-4 py-3 text-sm outline-none transition focus:border-[#526b3d] focus:ring-2 focus:ring-[#526b3d]/20"
+                    className="w-full rounded-lg border border-gray-300 px-4 py-3 text-sm outline-none transition focus:border-[#8a6800] focus:ring-2 focus:ring-[#8a6800]/20"
                   />
                 </div>
 
@@ -174,7 +174,7 @@ export default function AdmissionPage() {
                     maxLength={254}
                     autoComplete="email"
                     placeholder="you@example.com"
-                    className="w-full rounded-lg border border-gray-300 px-4 py-3 text-sm outline-none transition focus:border-[#526b3d] focus:ring-2 focus:ring-[#526b3d]/20"
+                    className="w-full rounded-lg border border-gray-300 px-4 py-3 text-sm outline-none transition focus:border-[#8a6800] focus:ring-2 focus:ring-[#8a6800]/20"
                   />
                 </div>
 
@@ -192,7 +192,7 @@ export default function AdmissionPage() {
                     maxLength={16}
                     autoComplete="tel"
                     placeholder="Enter your 10-digit mobile number"
-                    className="w-full rounded-lg border border-gray-300 px-4 py-3 text-sm outline-none transition focus:border-[#526b3d] focus:ring-2 focus:ring-[#526b3d]/20"
+                    className="w-full rounded-lg border border-gray-300 px-4 py-3 text-sm outline-none transition focus:border-[#8a6800] focus:ring-2 focus:ring-[#8a6800]/20"
                   />
                 </div>
 
@@ -209,7 +209,7 @@ export default function AdmissionPage() {
                     name="course"
                     required
                     defaultValue=""
-                    className="w-full rounded-lg border border-gray-300 bg-white px-4 py-3 text-sm outline-none transition focus:border-[#526b3d] focus:ring-2 focus:ring-[#526b3d]/20"
+                    className="w-full rounded-lg border border-gray-300 bg-white px-4 py-3 text-sm outline-none transition focus:border-[#8a6800] focus:ring-2 focus:ring-[#8a6800]/20"
                   >
                     <option value="" disabled>
                       Select your interested training / course
@@ -222,9 +222,9 @@ export default function AdmissionPage() {
                     </optgroup>
 
                     <optgroup label="Indian Army & Defence">
-                      <option value="Indian Army - Agniveer GD">Indian Army – Agniveer GD</option>
+                      <option value="Indian Army - Agniveer GD">Indian Army â€“ Agniveer GD</option>
                       <option value="Indian Army - Technical / Clerk / Tradesman">
-                        Indian Army – Technical / Clerk / Tradesman
+                        Indian Army â€“ Technical / Clerk / Tradesman
                       </option>
                       <option value="Defence Preparation">General Defence Preparation</option>
                       <option value="Indian Navy">Indian Navy</option>
@@ -241,7 +241,7 @@ export default function AdmissionPage() {
 
                     <optgroup label="Railway">
                       <option value="RPF - Railway Protection Force">
-                        RPF – Railway Protection Force
+                        RPF â€“ Railway Protection Force
                       </option>
                       <option value="Railway Group D">Railway Group D</option>
                     </optgroup>
@@ -268,7 +268,7 @@ export default function AdmissionPage() {
                     rows={4}
                     maxLength={1000}
                     placeholder="Any questions or additional information (optional)"
-                    className="w-full resize-y rounded-lg border border-gray-300 px-4 py-3 text-sm outline-none transition focus:border-[#526b3d] focus:ring-2 focus:ring-[#526b3d]/20"
+                    className="w-full resize-y rounded-lg border border-gray-300 px-4 py-3 text-sm outline-none transition focus:border-[#8a6800] focus:ring-2 focus:ring-[#8a6800]/20"
                   />
                 </div>
 
@@ -322,3 +322,4 @@ export default function AdmissionPage() {
     </>
   );
 }
+
