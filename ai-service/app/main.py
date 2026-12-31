@@ -24,7 +24,7 @@ ACADEMY_ADDRESS = (
     "Near Marine Drive, Digha, Patna, Bihar 800011, India."
 )
 
-APP_VERSION = "0.7.0"
+APP_VERSION = "0.8.0"
 
 
 app = FastAPI(
@@ -144,38 +144,25 @@ STOP_WORDS = {
     "could", "would", "should", "may",
     "this", "that", "these", "those",
     "am", "it", "be", "been",
-    "kindly", "please", "me",
-    "please",
+    "kindly",
 }
 
 
 def normalize_text(text: str) -> str:
-
-    return re.sub(
-        r"\s+",
-        " ",
-        text.lower().strip()
-    )
+    return re.sub(r"\s+", " ", text.lower().strip())
 
 
 def clean_query(text: str) -> str:
-
     return re.sub(
         r"^[\s.,!?;:]+|[\s.,!?;:]+$",
         "",
-        normalize_text(text)
+        normalize_text(text),
     ).strip()
 
 
 def singularize_token(token: str) -> str:
 
-    # Preserve words whose final 's' is not a plural.
-    protected_endings = (
-        "ss",
-        "us",
-        "is",
-        "ness",
-    )
+    protected_endings = ("ss", "us", "is", "ness")
 
     if token.endswith("ies") and len(token) > 4:
         return token[:-3] + "y"
@@ -200,7 +187,7 @@ def tokenize(text: str) -> set[str]:
     tokens = re.findall(
         r"[\w]+",
         normalize_text(text),
-        flags=re.UNICODE
+        flags=re.UNICODE,
     )
 
     normalized_tokens = set()
@@ -213,9 +200,7 @@ def tokenize(text: str) -> set[str]:
         if token in STOP_WORDS:
             continue
 
-        normalized_tokens.add(
-            singularize_token(token)
-        )
+        normalized_tokens.add(singularize_token(token))
 
     return normalized_tokens
 
@@ -226,7 +211,7 @@ def tokenize(text: str) -> set[str]:
 
 def conversation_result(
     answer: str,
-    status: str = "conversation"
+    status: str = "conversation",
 ):
 
     return {
@@ -264,6 +249,7 @@ RECRUITMENT_TERMS = (
     "आयु सीमा",
     "शारीरिक माप",
     "शारीरिक मानक",
+    "शारीरिक दक्षता मानक",
     "पीईटी",
     "पीएसटी",
 )
@@ -279,6 +265,12 @@ SELECTION_TERMS = (
     "guaranteed job",
     "job guarantee",
     "selection guaranteed",
+    "100 percent physical guarantee",
+    "100% physical guarantee",
+    "physical guarantee",
+    "selection की guarantee",
+    "selection ki guarantee",
+    "selection ki guarantee hai",
     "नौकरी की गारंटी",
     "चयन की गारंटी",
     "गारंटीड सिलेक्शन",
@@ -287,7 +279,7 @@ SELECTION_TERMS = (
 
 def contains_any(
     text: str,
-    terms: tuple[str, ...]
+    terms: tuple[str, ...],
 ) -> bool:
 
     for term in terms:
@@ -296,7 +288,7 @@ def contains_any(
 
             if re.search(
                 rf"(?<!\w){term}(?!\w)",
-                text
+                text,
             ):
                 return True
 
@@ -310,7 +302,7 @@ def safety_result(
     record_id: str,
     title: str,
     content: str,
-    sources: list[str]
+    sources: list[str],
 ):
 
     return {
@@ -327,7 +319,6 @@ def get_safety_response(query: str):
 
     query_lower = normalize_text(query)
 
-    # Recruitment safety takes priority.
     if contains_any(query_lower, RECRUITMENT_TERMS):
 
         record = next(
@@ -335,16 +326,15 @@ def get_safety_response(query: str):
                 item for item in load_knowledge()
                 if item.get("id") == "recruitment_disclaimer"
             ),
-            None
+            None,
         )
 
         if record:
-
             return safety_result(
                 record["id"],
                 record["title"],
                 record["content"],
-                record.get("source", [])
+                record.get("source", []),
             )
 
         return safety_result(
@@ -357,10 +347,9 @@ def get_safety_response(query: str):
                 "These requirements vary by recruitment notification. "
                 "Please check the latest official notification."
             ),
-            []
+            [],
         )
 
-    # Selection claims are handled separately.
     if contains_any(query_lower, SELECTION_TERMS):
 
         return safety_result(
@@ -374,7 +363,7 @@ def get_safety_response(query: str):
                 "the applicable recruitment process and official "
                 "requirements."
             ),
-            ["dpa_catalog.pdf"]
+            ["dpa_catalog.pdf"],
         )
 
     return None
@@ -417,7 +406,7 @@ HELP_TERMS = {
 
 def get_conversation_response(
     message: str,
-    language: str
+    language: str,
 ):
 
     query = clean_query(message)
@@ -425,7 +414,6 @@ def get_conversation_response(
     if query in GREETING_TERMS:
 
         if language == "hi":
-
             return conversation_result(
                 (
                     "नमस्ते! Digha Physical Academy में आपका स्वागत है। "
@@ -447,7 +435,6 @@ def get_conversation_response(
     if query in THANKS_TERMS:
 
         if language == "hi":
-
             return conversation_result(
                 "आपका स्वागत है! Digha Physical Academy से जुड़ी "
                 "और जानकारी चाहिए तो पूछ सकते हैं।"
@@ -461,7 +448,6 @@ def get_conversation_response(
     if query in GOODBYE_TERMS:
 
         if language == "hi":
-
             return conversation_result(
                 "धन्यवाद! Digha Physical Academy के बारे में "
                 "जानकारी लेने के लिए आपका आभार। आपका दिन शुभ हो!"
@@ -475,7 +461,6 @@ def get_conversation_response(
     if query in IDENTITY_TERMS:
 
         if language == "hi":
-
             return conversation_result(
                 "मैं Digha Physical Academy का virtual assistant हूँ। "
                 "मैं उपलब्ध verified academy information के आधार पर "
@@ -491,7 +476,6 @@ def get_conversation_response(
     if query in HELP_TERMS:
 
         if language == "hi":
-
             return conversation_result(
                 "मैं इन विषयों पर जानकारी देने में मदद कर सकता हूँ:\n"
                 "• Academy और Trainers\n"
@@ -512,29 +496,26 @@ def get_conversation_response(
             "You can ask your question in your own words."
         )
 
-    # Fees are not confirmed in the knowledge base.
     if query in {
         "fee", "fees", "course fee", "training fee",
         "फीस", "शुल्क", "कितनी फीस",
     }:
 
         if language == "hi":
-
             return conversation_result(
                 "माफ़ कीजिए, उपलब्ध verified documents में वर्तमान "
                 "fees की पुष्टि नहीं है। सही जानकारी के लिए Academy "
                 f"से सीधे संपर्क करें: {CONTACT_NUMBER}",
-                "no_verified_information"
+                "no_verified_information",
             )
 
         return conversation_result(
             "The available verified documents do not confirm the "
             "current fees. Please contact the academy directly "
             f"for accurate information: {CONTACT_NUMBER}",
-            "no_verified_information"
+            "no_verified_information",
         )
 
-    # Exact timings are not confirmed.
     if query in {
         "timing", "timings", "batch timing",
         "batch timings", "class timing", "class timings",
@@ -542,7 +523,6 @@ def get_conversation_response(
     }:
 
         if language == "hi":
-
             return conversation_result(
                 "उपलब्ध जानकारी में Morning और Evening batches "
                 "का उल्लेख है। Exact timings और वर्तमान batch "
@@ -557,7 +537,6 @@ def get_conversation_response(
             f"{CONTACT_NUMBER}"
         )
 
-    # Direct contact request.
     if query in {
         "contact", "contact number", "phone",
         "phone number", "mobile number",
@@ -565,7 +544,6 @@ def get_conversation_response(
     }:
 
         if language == "hi":
-
             return conversation_result(
                 f"Digha Physical Academy का contact number: "
                 f"{CONTACT_NUMBER}"
@@ -584,7 +562,9 @@ def get_conversation_response(
 
 QUERY_ALIASES = {
 
-    # Academy identity and trainers
+    # Academy identity
+    "academy identity": "academy identity",
+    "academy information": "academy identity",
     "head trainer": "academy identity",
     "co trainer": "academy identity",
     "co-trainer": "academy identity",
@@ -596,6 +576,8 @@ QUERY_ALIASES = {
     "who are the trainers": "academy identity",
     "who is the founder": "academy identity",
     "who is the director": "academy identity",
+    "founder name": "academy identity",
+    "director name": "academy identity",
     "trainer": "academy identity",
     "trainers": "academy identity",
     "coach": "academy identity",
@@ -606,42 +588,113 @@ QUERY_ALIASES = {
     "vivek kumar": "academy identity",
     "amit kumar": "academy identity",
 
-    # Address and location
+    "संस्थापक": "academy identity",
+    "संस्थापक कौन": "academy identity",
+    "संस्थापक कौन हैं": "academy identity",
+    "एकेडमी के संस्थापक": "academy identity",
+    "अकादमी के संस्थापक": "academy identity",
+    "एकेडमी के संस्थापक कौन हैं": "academy identity",
+    "अकादमी के संस्थापक कौन हैं": "academy identity",
+    "निदेशक": "academy identity",
+    "डायरेक्टर": "academy identity",
+    "हेड ट्रेनर": "academy identity",
+    "ट्रेनर": "academy identity",
+    "ट्रेनर्स": "academy identity",
+    "ट्रेनर कौन": "academy identity",
+    "ट्रेनिंग कौन देता": "academy identity",
+    "कोच": "academy identity",
+    "विवेक कुमार": "academy identity",
+    "अमित कुमार": "academy identity",
+    "academy ke founder": "academy identity",
+    "academy ka founder": "academy identity",
+    "founder kaun hai": "academy identity",
+    "trainer kaun hai": "academy identity",
+    "training kaun deta hai": "academy identity",
+
+    # Address
     "complete address": "academy address",
     "full address": "academy address",
     "academy address": "academy address",
     "academy location": "academy address",
     "where is the academy": "academy address",
+    "where is dpa": "academy address",
+    "google maps": "academy address",
+    "google map": "academy address",
+    "google map location": "academy address",
+    "map location": "academy address",
     "address": "academy address",
     "location": "academy address",
 
-    # Admission and registration
-    "admission process": "eligibility",
-    "admission procedure": "eligibility",
-    "registration process": "eligibility",
-    "registration procedure": "eligibility",
-    "how to get admission": "eligibility",
-    "how can i register": "eligibility",
-    "how do i register": "eligibility",
-    "how do i join": "eligibility",
-    "how to join": "eligibility",
-    "register for admission": "eligibility",
-    "join the academy": "eligibility",
-    "admission": "eligibility",
-    "admissions": "eligibility",
-    "registration": "eligibility",
-    "register": "eligibility",
-    "apply": "eligibility",
-    "application": "eligibility",
-    "enroll": "eligibility",
-    "enrollment": "eligibility",
-    "join": "eligibility",
+    "पता": "academy address",
+    "पूरा पता": "academy address",
+    "एकेडमी का पता": "academy address",
+    "अकादमी का पता": "academy address",
+    "एकेडमी कहाँ है": "academy address",
+    "एकेडमी कहां है": "academy address",
+    "अकादमी कहाँ है": "academy address",
+    "अकादमी कहां है": "academy address",
+    "लोकेशन": "academy address",
+    "कहाँ स्थित": "academy address",
+    "कहां स्थित": "academy address",
+    "गूगल मैप": "academy address",
+    "गूगल मैप्स": "academy address",
+    "गूगल मैप पर": "academy address",
+    "मैप पर": "academy address",
+    "academy ka pata": "academy address",
+    "academy kahan hai": "academy address",
+    "academy kaha hai": "academy address",
+    "google maps par": "academy address",
+    "location kya hai": "academy address",
+    "address kya hai": "academy address",
+
+    # Admission and eligibility
+    "admission process": "admission process",
+    "admission procedure": "admission process",
+    "registration process": "admission process",
+    "registration procedure": "admission process",
+    "how to get admission": "admission process",
+    "how can i register": "admission process",
+    "how do i register": "admission process",
+    "how do i join": "admission process",
+    "how to join": "admission process",
+    "register for admission": "admission process",
+    "join the academy": "admission process",
+    "admission": "admission process",
+    "admissions": "admission process",
+    "registration": "admission process",
+    "register": "admission process",
+    "apply": "admission process",
+    "application": "admission process",
+    "enroll": "admission process",
+    "enrollment": "admission process",
+    "join": "admission process",
     "eligibility": "eligibility",
+
+    "एडमिशन": "admission process",
+    "प्रवेश": "admission process",
+    "दाखिला": "admission process",
+    "रजिस्ट्रेशन": "admission process",
+    "पंजीकरण": "admission process",
+    "जुड़ना": "admission process",
+    "कैसे जुड़ें": "admission process",
+    "कैसे एडमिशन लें": "admission process",
+    "एडमिशन कैसे लें": "admission process",
+    "एडमिशन कैसे मिलेगा": "admission process",
+    "प्रवेश कैसे लें": "admission process",
+    "दाखिला कैसे लें": "admission process",
+    "एकेडमी में कैसे जुड़ें": "admission process",
+    "अकादमी में कैसे जुड़ें": "admission process",
+    "admission kaise le": "admission process",
+    "admission kaise milega": "admission process",
+    "join kaise kare": "admission process",
+    "academy join kaise kare": "admission process",
+    "registration kaise kare": "admission process",
 
     # Training
     "training programs": "training categories",
     "training program": "training categories",
     "physical training": "training categories",
+    "training categories": "training categories",
     "program": "training categories",
     "programs": "training categories",
     "course": "training categories",
@@ -649,18 +702,49 @@ QUERY_ALIASES = {
     "training": "training categories",
     "exercise": "strength training",
 
+    "प्रशिक्षण": "training categories",
+    "ट्रेनिंग": "training categories",
+    "कार्यक्रम": "training categories",
+    "कोर्स": "training categories",
+    "कौन से कोर्स": "training categories",
+    "कौन-कौन से कोर्स": "training categories",
+    "क्या सिखाते हैं": "training categories",
+    "किस तरह की ट्रेनिंग": "training categories",
+    "कौन सी ट्रेनिंग": "training categories",
+    "training mein kya hota hai": "training categories",
+    "kaun se course": "training categories",
+    "kaun kaun se course": "training categories",
+
     # Examinations
+    "exam categories": "exam categories",
     "exam": "exam categories",
     "exams": "exam categories",
     "examination": "exam categories",
     "examinations": "exam categories",
     "recruitment": "exam categories",
 
+    "परीक्षा": "exam categories",
+    "परीक्षाएं": "exam categories",
+    "परीक्षाओं": "exam categories",
+    "भर्ती": "exam categories",
+    "कौन सी परीक्षा": "exam categories",
+    "किन परीक्षाओं": "exam categories",
+    "किस परीक्षा की तैयारी": "exam categories",
+    "कौन-कौन सी भर्ती": "exam categories",
+    "kaun si pariksha": "exam categories",
+    "kin exams ki taiyari": "exam categories",
+
     # Batches
     "batch": "batches",
     "batches": "batches",
+    "बैच": "batches",
+    "बैच कब": "batches",
+    "बैच का समय": "batches",
+    "बैच कब शुरू": "batches",
+    "batch timing": "batches",
+    "batch timings": "batches",
 
-    # Individual training categories
+    # Individual categories
     "running": "running track training",
     "jumping": "jumping programs",
     "strength": "strength training",
@@ -675,19 +759,16 @@ def normalize_search_query(message: str) -> str:
 
     query = clean_query(message)
 
-    # Exact match first.
     if query in QUERY_ALIASES:
         return QUERY_ALIASES[query]
 
-    # Match both single-word and multi-word aliases.
-    # Longer phrases have priority.
     matched_targets = []
     occupied_spans = []
 
     for phrase in sorted(
         QUERY_ALIASES,
         key=len,
-        reverse=True
+        reverse=True,
     ):
 
         pattern = (
@@ -725,10 +806,58 @@ def normalize_search_query(message: str) -> str:
 # SEARCH ENGINE
 # ==================================================
 
+# Exact intent mapping.
+# Only verified records are selected for known intents.
+
+PREFERRED_RECORDS = {
+    "academy identity": ["academy_identity"],
+    "academy address": ["address"],
+    "admission process": ["eligibility", "batches"],
+    "eligibility": ["eligibility"],
+    "training categories": ["training_categories"],
+    "exam categories": ["exam_categories"],
+    "batches": ["batches"],
+    "running track training": ["running"],
+    "jumping programs": ["jumping"],
+    "strength training": ["strength"],
+    "throwing power training": ["throwing"],
+    "fitness assessment": ["fitness_assessment"],
+    "training methodology": ["methodology"],
+}
+
+
 def search_records(
     query: str,
-    limit: int = 5
+    limit: int = 5,
 ):
+
+    query = clean_query(query)
+    records = load_knowledge()
+
+    preferred_ids = PREFERRED_RECORDS.get(query)
+
+    if preferred_ids:
+
+        selected = []
+
+        for record_id in preferred_ids:
+
+            for item in records:
+
+                if item.get("id") == record_id:
+
+                    selected.append({
+                        "id": item["id"],
+                        "title": item["title"],
+                        "category": item["category"],
+                        "content": item["content"],
+                        "sources": item.get("source", []),
+                        "score": 1.0,
+                    })
+
+                    break
+
+        return selected[:limit]
 
     query_tokens = tokenize(query)
 
@@ -737,31 +866,15 @@ def search_records(
 
     results = []
 
-    for item in load_knowledge():
+    for item in records:
 
-        title_tokens = tokenize(
-            item.get("title", "")
-        )
+        title_tokens = tokenize(item.get("title", ""))
+        category_tokens = tokenize(item.get("category", ""))
+        content_tokens = tokenize(item.get("content", ""))
 
-        category_tokens = tokenize(
-            item.get("category", "")
-        )
-
-        content_tokens = tokenize(
-            item.get("content", "")
-        )
-
-        title_matches = query_tokens.intersection(
-            title_tokens
-        )
-
-        category_matches = query_tokens.intersection(
-            category_tokens
-        )
-
-        content_matches = query_tokens.intersection(
-            content_tokens
-        )
+        title_matches = query_tokens.intersection(title_tokens)
+        category_matches = query_tokens.intersection(category_tokens)
+        content_matches = query_tokens.intersection(content_tokens)
 
         all_matches = (
             title_matches
@@ -772,7 +885,6 @@ def search_records(
         if not all_matches:
             continue
 
-        # Weighted ranking.
         weighted_score = (
             len(title_matches) * 4
             + len(category_matches) * 2
@@ -780,10 +892,8 @@ def search_records(
         )
 
         total_possible = len(query_tokens) * 4
-
         score = weighted_score / total_possible
 
-        # A small content-only match should not dominate.
         if score < 0.25:
             continue
 
@@ -799,9 +909,9 @@ def search_records(
     results.sort(
         key=lambda result: (
             result["score"],
-            result["title"]
+            result["title"],
         ),
-        reverse=True
+        reverse=True,
     )
 
     return results[:limit]
@@ -813,7 +923,7 @@ def search_records(
 
 def generate_answer(
     message: str,
-    language: str
+    language: str,
 ):
 
     # 1. Safety responses always have priority.
@@ -821,8 +931,36 @@ def generate_answer(
 
     if safe_response:
 
+        safety_content = safe_response["content"]
+
+        if language == "hi":
+
+            if safe_response["id"] == "selection_safety_notice":
+
+                safety_content = (
+                    "Digha Physical Academy शारीरिक प्रशिक्षण "
+                    "और तैयारी कराती है। प्रशिक्षण से सरकारी नौकरी "
+                    "में चयन, शारीरिक परीक्षा पास होने या किसी "
+                    "भर्ती के परिणाम की गारंटी नहीं मिलती। "
+                    "चयन संबंधित भर्ती प्रक्रिया और आधिकारिक "
+                    "नियमों पर निर्भर करता है।"
+                )
+
+            elif safe_response["id"] in (
+                "recruitment_disclaimer",
+                "recruitment_safety_notice",
+            ):
+
+                safety_content = (
+                    "अकादमी के दस्तावेज वर्तमान सरकारी भर्ती की "
+                    "पात्रता, आयु सीमा, शारीरिक माप या PET/PST "
+                    "मानकों की आधिकारिक पुष्टि नहीं करते। "
+                    "ये नियम भर्ती की अधिसूचना के अनुसार बदल सकते हैं। "
+                    "कृपया नवीनतम आधिकारिक अधिसूचना देखें।"
+                )
+
         return {
-            "answer": safe_response["content"],
+            "answer": safety_content,
             "results": [safe_response],
             "sources": safe_response["sources"],
             "status": "safety_response",
@@ -831,7 +969,7 @@ def generate_answer(
     # 2. Normal conversation.
     conversation = get_conversation_response(
         message,
-        language
+        language,
     )
 
     if conversation:
@@ -843,16 +981,17 @@ def generate_answer(
     # 4. Search verified knowledge.
     results = search_records(
         search_query,
-        limit=3
+        limit=3,
     )
 
+    # 5. No verified information found.
     if not results:
 
         if language == "hi":
 
             answer = (
                 "क्षमा करें, Digha Physical Academy की उपलब्ध "
-                "verified जानकारी में इस सवाल का जवाब नहीं मिला। "
+                "सत्यापित जानकारी में इस सवाल का जवाब नहीं मिला। "
                 "कृपया Academy से सीधे संपर्क करके जानकारी की पुष्टि करें: "
                 f"{CONTACT_NUMBER}"
             )
@@ -873,31 +1012,91 @@ def generate_answer(
             "status": "no_verified_information",
         }
 
-    # 5. Prepare answer from verified records.
-    answer_parts = []
+    # 6. Verified Hindi translations.
+    HINDI_RECORDS = {
 
-    for item in results:
+        "academy_identity": (
+            "Digha Physical Academy (DPA) एक शारीरिक फिटनेस "
+            "और भर्ती संबंधी शारीरिक परीक्षा की तैयारी कराने वाली अकादमी है। "
+            "उपलब्ध दस्तावेजों के अनुसार विवेक कुमार अकादमी के "
+            "संस्थापक, निदेशक और मुख्य प्रशिक्षक हैं। "
+            "अमित कुमार सह-प्रशिक्षक हैं।"
+        ),
 
-        answer_parts.append(
-            f"{item['title']}: {item['content']}"
-        )
+        "address": (
+            "Digha Physical Academy का पता: "
+            "C/O Vivek Kumar, Makhdumpur Gate, Gate No. 88, "
+            "Near Marine Drive, Digha, Patna, Bihar 800011, India."
+        ),
 
-    verified_text = "\n\n".join(answer_parts)
+        "eligibility": (
+            "अकादमी के दस्तावेजों के अनुसार प्रवेश के लिए "
+            "न्यूनतम आयु 15 वर्ष बताई गई है। "
+            "लड़के, लड़कियाँ, महिलाएँ और पुरुष प्रशिक्षण के लिए "
+            "संपर्क कर सकते हैं। अपनी बैच के अनुसार पात्रता की "
+            "पुष्टि अकादमी से करें।"
+        ),
 
+        "batches": (
+            "अकादमी के दस्तावेजों में सुबह और शाम, दोनों समय "
+            "के प्रशिक्षण बैचों का उल्लेख है। वर्तमान समय और "
+            "सीट की उपलब्धता के लिए अकादमी से संपर्क करें।"
+        ),
+
+        "training_categories": (
+            "अकादमी के कार्यक्रम में छह श्रेणियों के अंतर्गत "
+            "कुल 51 प्रशिक्षण कार्यक्रम हैं:\n"
+            "1. दौड़ और ट्रैक प्रशिक्षण – 13 कार्यक्रम\n"
+            "2. जंपिंग प्रशिक्षण – 5 कार्यक्रम\n"
+            "3. शक्ति प्रशिक्षण – 14 कार्यक्रम\n"
+            "4. थ्रोइंग और पावर प्रशिक्षण – 5 कार्यक्रम\n"
+            "5. सामान्य फिटनेस और मूल्यांकन – 6 कार्यक्रम\n"
+            "6. विशेष प्रशिक्षण कार्यक्रम – 8 कार्यक्रम"
+        ),
+    }
+
+    # 7. Prepare answer in the selected language.
     if language == "hi":
 
+        answer_parts = []
+
+        for item in results:
+
+            hindi_content = HINDI_RECORDS.get(item["id"])
+
+            if hindi_content:
+                answer_parts.append(hindi_content)
+
+            else:
+                answer_parts.append(
+                    f"{item['title']}: {item['content']}"
+                )
+
+        verified_text = "\n\n".join(answer_parts)
+
         answer = (
-            "DPA के उपलब्ध verified documents के अनुसार:\n\n"
+            "DPA के उपलब्ध सत्यापित दस्तावेजों के अनुसार:\n\n"
             + verified_text
         )
 
     else:
+
+        answer_parts = []
+
+        for item in results:
+
+            answer_parts.append(
+                f"{item['title']}: {item['content']}"
+            )
+
+        verified_text = "\n\n".join(answer_parts)
 
         answer = (
             "According to the available verified DPA documents:\n\n"
             + verified_text
         )
 
+    # 8. Collect sources and return the final response.
     sources = sorted({
         source
         for item in results
@@ -910,6 +1109,7 @@ def generate_answer(
         "sources": sources,
         "status": "knowledge_found",
     }
+
 
 
 # ==================================================
@@ -946,7 +1146,7 @@ async def health():
 
 @app.post("/knowledge/search")
 async def knowledge_search(
-    request: SearchRequest
+    request: SearchRequest,
 ):
 
     query = request.query.strip()
@@ -964,7 +1164,7 @@ async def knowledge_search(
 
         results = search_records(
             search_query,
-            request.limit
+            request.limit,
         )
 
         message = (
@@ -976,9 +1176,7 @@ async def knowledge_search(
     return {
         "success": True,
         "query": query,
-        "normalized_query": (
-            normalize_search_query(query)
-        ),
+        "normalized_query": normalize_search_query(query),
         "count": len(results),
         "results": results,
         "message": message,
@@ -991,14 +1189,14 @@ async def knowledge_search(
 
 @app.post("/chat")
 async def chat(
-    request: ChatRequest
+    request: ChatRequest,
 ):
 
     message = request.message.strip()
 
     response = generate_answer(
         message,
-        request.language
+        request.language,
     )
 
     return {
