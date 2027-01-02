@@ -565,6 +565,22 @@ QUERY_ALIASES = {
     # Academy identity
     "academy identity": "academy identity",
     "academy information": "academy identity",
+    "what is dpa": "academy identity",
+    "what is digha physical academy": "academy identity",
+    "dpa kya hai": "academy identity",
+    "digha physical academy kya hai": "academy identity",
+    "एकेडमी क्या है": "academy identity",
+    "अकादमी क्या है": "academy identity",
+    "दीघा फिजिकल एकेडमी क्या है": "academy identity",
+    "दीघा फिजिकल अकादमी क्या है": "academy identity",
+    "what is dpa": "academy identity",
+    "what is digha physical academy": "academy identity",
+    "dpa kya hai": "academy identity",
+    "digha physical academy kya hai": "academy identity",
+    "एकेडमी क्या है": "academy identity",
+    "अकादमी क्या है": "academy identity",
+    "दीघा फिजिकल एकेडमी क्या है": "academy identity",
+    "दीघा फिजिकल अकादमी क्या है": "academy identity",
     "head trainer": "academy identity",
     "co trainer": "academy identity",
     "co-trainer": "academy identity",
@@ -617,6 +633,22 @@ QUERY_ALIASES = {
     "academy address": "academy address",
     "academy location": "academy address",
     "where is the academy": "academy address",
+    "how can i reach the academy": "academy address",
+    "how do i get to dpa": "academy address",
+    "directions to academy": "academy address",
+    "एकेडमी कैसे पहुँच सकता हूँ": "academy address",
+    "एकेडमी कैसे पहुँचूँ": "academy address",
+    "अकादमी तक कैसे जाएँ": "academy address",
+    "एकेडमी तक कैसे पहुँचें": "academy address",
+    "एकेडमी कहाँ मिलेगी": "academy address",
+    "how can i reach the academy": "academy address",
+    "how do i get to dpa": "academy address",
+    "directions to academy": "academy address",
+    "एकेडमी कैसे पहुँच सकता हूँ": "academy address",
+    "एकेडमी कैसे पहुँचूँ": "academy address",
+    "अकादमी तक कैसे जाएँ": "academy address",
+    "एकेडमी तक कैसे पहुँचें": "academy address",
+    "एकेडमी कहाँ मिलेगी": "academy address",
     "where is dpa": "academy address",
     "google maps": "academy address",
     "google map": "academy address",
@@ -1095,6 +1127,13 @@ def generate_answer(
             "According to the available verified DPA documents:\n\n"
             + verified_text
         )
+
+    # Add direct contact guidance to admission and registration answers.
+    if search_query == "admission process":
+        if language == "hi":
+            answer += "\n\nरजिस्ट्रेशन और प्रवेश की प्रक्रिया के लिए अकादमी से सीधे संपर्क करें: " + CONTACT_NUMBER
+        else:
+            answer += "\n\nFor registration and admission details, contact the academy directly: " + CONTACT_NUMBER
 
     # 8. Collect sources and return the final response.
     sources = sorted({
